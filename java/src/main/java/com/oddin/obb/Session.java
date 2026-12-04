@@ -15,6 +15,154 @@ public final class Session {
         (com.google.protobuf.ExtensionRegistryLite) registry);
   }
   /**
+   * <pre>
+   * Reason values Fujin sets in google.rpc.ErrorInfo.reason when it returns UNAVAILABLE. The reason travels as the
+   * enum value name, e.g. "ERROR_REASON_SIMULATION_RECALCULATING".
+   * </pre>
+   *
+   * Protobuf enum {@code obb.ErrorReason}
+   */
+  public enum ErrorReason
+      implements com.google.protobuf.ProtocolMessageEnum {
+    /**
+     * <pre>
+     * Not a valid value. Used for blocking 0 as invalid state.
+     * </pre>
+     *
+     * <code>ERROR_REASON_UNSPECIFIED = 0;</code>
+     */
+    ERROR_REASON_UNSPECIFIED(0),
+    /**
+     * <pre>
+     * A simulation part the request needs is locked while its simulation recalculates after an odds change.
+     * The lock ends on its own; retry the same request, using google.rpc.RetryInfo when present.
+     * </pre>
+     *
+     * <code>ERROR_REASON_SIMULATION_RECALCULATING = 1;</code>
+     */
+    ERROR_REASON_SIMULATION_RECALCULATING(1),
+    /**
+     * <pre>
+     * A simulation part the request needs is not loaded yet, or its load failed or timed out. It may persist.
+     * </pre>
+     *
+     * <code>ERROR_REASON_SIMULATION_NOT_READY = 2;</code>
+     */
+    ERROR_REASON_SIMULATION_NOT_READY(2),
+    UNRECOGNIZED(-1),
+    ;
+
+    /**
+     * <pre>
+     * Not a valid value. Used for blocking 0 as invalid state.
+     * </pre>
+     *
+     * <code>ERROR_REASON_UNSPECIFIED = 0;</code>
+     */
+    public static final int ERROR_REASON_UNSPECIFIED_VALUE = 0;
+    /**
+     * <pre>
+     * A simulation part the request needs is locked while its simulation recalculates after an odds change.
+     * The lock ends on its own; retry the same request, using google.rpc.RetryInfo when present.
+     * </pre>
+     *
+     * <code>ERROR_REASON_SIMULATION_RECALCULATING = 1;</code>
+     */
+    public static final int ERROR_REASON_SIMULATION_RECALCULATING_VALUE = 1;
+    /**
+     * <pre>
+     * A simulation part the request needs is not loaded yet, or its load failed or timed out. It may persist.
+     * </pre>
+     *
+     * <code>ERROR_REASON_SIMULATION_NOT_READY = 2;</code>
+     */
+    public static final int ERROR_REASON_SIMULATION_NOT_READY_VALUE = 2;
+
+
+    public final int getNumber() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalArgumentException(
+            "Can't get the number of an unknown enum value.");
+      }
+      return value;
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     * @deprecated Use {@link #forNumber(int)} instead.
+     */
+    @java.lang.Deprecated
+    public static ErrorReason valueOf(int value) {
+      return forNumber(value);
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     */
+    public static ErrorReason forNumber(int value) {
+      switch (value) {
+        case 0: return ERROR_REASON_UNSPECIFIED;
+        case 1: return ERROR_REASON_SIMULATION_RECALCULATING;
+        case 2: return ERROR_REASON_SIMULATION_NOT_READY;
+        default: return null;
+      }
+    }
+
+    public static com.google.protobuf.Internal.EnumLiteMap<ErrorReason>
+        internalGetValueMap() {
+      return internalValueMap;
+    }
+    private static final com.google.protobuf.Internal.EnumLiteMap<
+        ErrorReason> internalValueMap =
+          new com.google.protobuf.Internal.EnumLiteMap<ErrorReason>() {
+            public ErrorReason findValueByNumber(int number) {
+              return ErrorReason.forNumber(number);
+            }
+          };
+
+    public final com.google.protobuf.Descriptors.EnumValueDescriptor
+        getValueDescriptor() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalStateException(
+            "Can't get the descriptor of an unrecognized enum value.");
+      }
+      return getDescriptor().getValues().get(ordinal());
+    }
+    public final com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptorForType() {
+      return getDescriptor();
+    }
+    public static final com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptor() {
+      return com.oddin.obb.Session.getDescriptor().getEnumTypes().get(0);
+    }
+
+    private static final ErrorReason[] VALUES = values();
+
+    public static ErrorReason valueOf(
+        com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+      if (desc.getType() != getDescriptor()) {
+        throw new java.lang.IllegalArgumentException(
+          "EnumValueDescriptor is not for this type.");
+      }
+      if (desc.getIndex() == -1) {
+        return UNRECOGNIZED;
+      }
+      return VALUES[desc.getIndex()];
+    }
+
+    private final int value;
+
+    private ErrorReason(int value) {
+      this.value = value;
+    }
+
+    // @@protoc_insertion_point(enum_scope:obb.ErrorReason)
+  }
+
+  /**
    * Protobuf enum {@code obb.SessionStatus}
    */
   public enum SessionStatus
@@ -131,7 +279,7 @@ public final class Session {
     }
     public static final com.google.protobuf.Descriptors.EnumDescriptor
         getDescriptor() {
-      return com.oddin.obb.Session.getDescriptor().getEnumTypes().get(0);
+      return com.oddin.obb.Session.getDescriptor().getEnumTypes().get(1);
     }
 
     private static final SessionStatus[] VALUES = values();
@@ -13443,11 +13591,14 @@ com.oddin.obb.Session.SessionCreateResponse.SessionRejected.SelectionRejectedRea
       "InvalidSessionH\000R\007invalid\032\016\n\014ValidSessio" +
       "n\032C\n\016InvalidSession\0221\n\006reason\030\001 \001(\0132\031.ob" +
       "b.InvalidSessionReasonR\006reasonB\010\n\006status" +
-      "*e\n\rSessionStatus\022\036\n\032SESSION_STATUS_UNSP" +
-      "ECIFIED\020\000\022\030\n\024SESSION_STATUS_VALID\020\001\022\032\n\026S" +
-      "ESSION_STATUS_INVALID\020\002B5\n\rcom.oddin.obb" +
-      "Z$github.com/oddin-gg/obbschema/go/obbb\006" +
-      "proto3"
+      "*}\n\013ErrorReason\022\034\n\030ERROR_REASON_UNSPECIF" +
+      "IED\020\000\022)\n%ERROR_REASON_SIMULATION_RECALCU" +
+      "LATING\020\001\022%\n!ERROR_REASON_SIMULATION_NOT_" +
+      "READY\020\002*e\n\rSessionStatus\022\036\n\032SESSION_STAT" +
+      "US_UNSPECIFIED\020\000\022\030\n\024SESSION_STATUS_VALID" +
+      "\020\001\022\032\n\026SESSION_STATUS_INVALID\020\002B5\n\rcom.od" +
+      "din.obbZ$github.com/oddin-gg/obbschema/g" +
+      "o/obbb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
