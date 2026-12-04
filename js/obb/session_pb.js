@@ -21,6 +21,7 @@ var global = (function() {
   return Function('return this')();
 }.call(null));
 
+goog.exportSymbol('proto.obb.ErrorReason', null, global);
 goog.exportSymbol('proto.obb.InvalidSessionReason', null, global);
 goog.exportSymbol('proto.obb.InvalidSessionReason.Code', null, global);
 goog.exportSymbol('proto.obb.SessionCreateRequest', null, global);
@@ -2985,6 +2986,15 @@ proto.obb.SessionInfoResponse.prototype.hasInvalid = function() {
   return jspb.Message.getField(this, 3) != null;
 };
 
+
+/**
+ * @enum {number}
+ */
+proto.obb.ErrorReason = {
+  ERROR_REASON_UNSPECIFIED: 0,
+  ERROR_REASON_SIMULATION_RECALCULATING: 1,
+  ERROR_REASON_SIMULATION_NOT_READY: 2
+};
 
 /**
  * @enum {number}

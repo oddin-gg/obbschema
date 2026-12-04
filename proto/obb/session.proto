@@ -30,6 +30,20 @@ message SessionRejectReason {
   string message = 2;
 }
 
+// Reason values Fujin sets in google.rpc.ErrorInfo.reason when it returns UNAVAILABLE. The reason travels as the
+// enum value name, e.g. "ERROR_REASON_SIMULATION_RECALCULATING".
+enum ErrorReason {
+  // Not a valid value. Used for blocking 0 as invalid state.
+  ERROR_REASON_UNSPECIFIED = 0;
+
+  // A simulation part the request needs is locked while its simulation recalculates after an odds change.
+  // The lock ends on its own; retry the same request, using google.rpc.RetryInfo when present.
+  ERROR_REASON_SIMULATION_RECALCULATING = 1;
+
+  // A simulation part the request needs is not loaded yet, or its load failed or timed out. It may persist.
+  ERROR_REASON_SIMULATION_NOT_READY = 2;
+}
+
 message InvalidSessionReason {
   enum Code {
     // Not a valid value. Used for blocking 0 as invalid state.

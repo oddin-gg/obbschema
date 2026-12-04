@@ -21,6 +21,61 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// Reason values Fujin sets in google.rpc.ErrorInfo.reason when it returns UNAVAILABLE. The reason travels as the
+// enum value name, e.g. "ERROR_REASON_SIMULATION_RECALCULATING".
+type ErrorReason int32
+
+const (
+	// Not a valid value. Used for blocking 0 as invalid state.
+	ErrorReason_ERROR_REASON_UNSPECIFIED ErrorReason = 0
+	// A simulation part the request needs is locked while its simulation recalculates after an odds change.
+	// The lock ends on its own; retry the same request, using google.rpc.RetryInfo when present.
+	ErrorReason_ERROR_REASON_SIMULATION_RECALCULATING ErrorReason = 1
+	// A simulation part the request needs is not loaded yet, or its load failed or timed out. It may persist.
+	ErrorReason_ERROR_REASON_SIMULATION_NOT_READY ErrorReason = 2
+)
+
+// Enum value maps for ErrorReason.
+var (
+	ErrorReason_name = map[int32]string{
+		0: "ERROR_REASON_UNSPECIFIED",
+		1: "ERROR_REASON_SIMULATION_RECALCULATING",
+		2: "ERROR_REASON_SIMULATION_NOT_READY",
+	}
+	ErrorReason_value = map[string]int32{
+		"ERROR_REASON_UNSPECIFIED":              0,
+		"ERROR_REASON_SIMULATION_RECALCULATING": 1,
+		"ERROR_REASON_SIMULATION_NOT_READY":     2,
+	}
+)
+
+func (x ErrorReason) Enum() *ErrorReason {
+	p := new(ErrorReason)
+	*p = x
+	return p
+}
+
+func (x ErrorReason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ErrorReason) Descriptor() protoreflect.EnumDescriptor {
+	return file_obb_session_proto_enumTypes[0].Descriptor()
+}
+
+func (ErrorReason) Type() protoreflect.EnumType {
+	return &file_obb_session_proto_enumTypes[0]
+}
+
+func (x ErrorReason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ErrorReason.Descriptor instead.
+func (ErrorReason) EnumDescriptor() ([]byte, []int) {
+	return file_obb_session_proto_rawDescGZIP(), []int{0}
+}
+
 type SessionStatus int32
 
 const (
@@ -58,11 +113,11 @@ func (x SessionStatus) String() string {
 }
 
 func (SessionStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_obb_session_proto_enumTypes[0].Descriptor()
+	return file_obb_session_proto_enumTypes[1].Descriptor()
 }
 
 func (SessionStatus) Type() protoreflect.EnumType {
-	return &file_obb_session_proto_enumTypes[0]
+	return &file_obb_session_proto_enumTypes[1]
 }
 
 func (x SessionStatus) Number() protoreflect.EnumNumber {
@@ -71,7 +126,7 @@ func (x SessionStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SessionStatus.Descriptor instead.
 func (SessionStatus) EnumDescriptor() ([]byte, []int) {
-	return file_obb_session_proto_rawDescGZIP(), []int{0}
+	return file_obb_session_proto_rawDescGZIP(), []int{1}
 }
 
 type SessionRejectReason_Code int32
@@ -118,11 +173,11 @@ func (x SessionRejectReason_Code) String() string {
 }
 
 func (SessionRejectReason_Code) Descriptor() protoreflect.EnumDescriptor {
-	return file_obb_session_proto_enumTypes[1].Descriptor()
+	return file_obb_session_proto_enumTypes[2].Descriptor()
 }
 
 func (SessionRejectReason_Code) Type() protoreflect.EnumType {
-	return &file_obb_session_proto_enumTypes[1]
+	return &file_obb_session_proto_enumTypes[2]
 }
 
 func (x SessionRejectReason_Code) Number() protoreflect.EnumNumber {
@@ -178,11 +233,11 @@ func (x InvalidSessionReason_Code) String() string {
 }
 
 func (InvalidSessionReason_Code) Descriptor() protoreflect.EnumDescriptor {
-	return file_obb_session_proto_enumTypes[2].Descriptor()
+	return file_obb_session_proto_enumTypes[3].Descriptor()
 }
 
 func (InvalidSessionReason_Code) Type() protoreflect.EnumType {
-	return &file_obb_session_proto_enumTypes[2]
+	return &file_obb_session_proto_enumTypes[3]
 }
 
 func (x InvalidSessionReason_Code) Number() protoreflect.EnumNumber {
@@ -226,11 +281,11 @@ func (x SessionCreateResponse_SessionRejected_SelectionRejectedReason_Code) Stri
 }
 
 func (SessionCreateResponse_SessionRejected_SelectionRejectedReason_Code) Descriptor() protoreflect.EnumDescriptor {
-	return file_obb_session_proto_enumTypes[3].Descriptor()
+	return file_obb_session_proto_enumTypes[4].Descriptor()
 }
 
 func (SessionCreateResponse_SessionRejected_SelectionRejectedReason_Code) Type() protoreflect.EnumType {
-	return &file_obb_session_proto_enumTypes[3]
+	return &file_obb_session_proto_enumTypes[4]
 }
 
 func (x SessionCreateResponse_SessionRejected_SelectionRejectedReason_Code) Number() protoreflect.EnumNumber {
@@ -1162,7 +1217,11 @@ const file_obb_session_proto_rawDesc = "" +
 	"\fValidSession\x1aC\n" +
 	"\x0eInvalidSession\x121\n" +
 	"\x06reason\x18\x01 \x01(\v2\x19.obb.InvalidSessionReasonR\x06reasonB\b\n" +
-	"\x06status*e\n" +
+	"\x06status*}\n" +
+	"\vErrorReason\x12\x1c\n" +
+	"\x18ERROR_REASON_UNSPECIFIED\x10\x00\x12)\n" +
+	"%ERROR_REASON_SIMULATION_RECALCULATING\x10\x01\x12%\n" +
+	"!ERROR_REASON_SIMULATION_NOT_READY\x10\x02*e\n" +
 	"\rSessionStatus\x12\x1e\n" +
 	"\x1aSESSION_STATUS_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14SESSION_STATUS_VALID\x10\x01\x12\x1a\n" +
@@ -1181,45 +1240,46 @@ func file_obb_session_proto_rawDescGZIP() []byte {
 	return file_obb_session_proto_rawDescData
 }
 
-var file_obb_session_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_obb_session_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
 var file_obb_session_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_obb_session_proto_goTypes = []any{
-	(SessionStatus)(0),             // 0: obb.SessionStatus
-	(SessionRejectReason_Code)(0),  // 1: obb.SessionRejectReason.Code
-	(InvalidSessionReason_Code)(0), // 2: obb.InvalidSessionReason.Code
-	(SessionCreateResponse_SessionRejected_SelectionRejectedReason_Code)(0), // 3: obb.SessionCreateResponse.SessionRejected.SelectionRejectedReason.Code
-	(*SessionRejectReason)(nil),                                           // 4: obb.SessionRejectReason
-	(*InvalidSessionReason)(nil),                                          // 5: obb.InvalidSessionReason
-	(*SessionCreateRequest)(nil),                                          // 6: obb.SessionCreateRequest
-	(*SessionCreateResponse)(nil),                                         // 7: obb.SessionCreateResponse
-	(*SessionSelection)(nil),                                              // 8: obb.SessionSelection
-	(*SessionMarket)(nil),                                                 // 9: obb.SessionMarket
-	(*SessionMarketOutcome)(nil),                                          // 10: obb.SessionMarketOutcome
-	(*SessionInfoRequest)(nil),                                            // 11: obb.SessionInfoRequest
-	(*SessionInfoResponse)(nil),                                           // 12: obb.SessionInfoResponse
-	(*SessionCreateResponse_SessionCreated)(nil),                          // 13: obb.SessionCreateResponse.SessionCreated
-	(*SessionCreateResponse_SessionRejected)(nil),                         // 14: obb.SessionCreateResponse.SessionRejected
-	(*SessionCreateResponse_SessionRejected_SelectionRejectedReason)(nil), // 15: obb.SessionCreateResponse.SessionRejected.SelectionRejectedReason
-	nil,                                      // 16: obb.SessionCreateResponse.SessionRejected.SelectionsRejectedEntry
-	(*SessionInfoResponse_ValidSession)(nil), // 17: obb.SessionInfoResponse.ValidSession
-	(*SessionInfoResponse_InvalidSession)(nil), // 18: obb.SessionInfoResponse.InvalidSession
+	(ErrorReason)(0),               // 0: obb.ErrorReason
+	(SessionStatus)(0),             // 1: obb.SessionStatus
+	(SessionRejectReason_Code)(0),  // 2: obb.SessionRejectReason.Code
+	(InvalidSessionReason_Code)(0), // 3: obb.InvalidSessionReason.Code
+	(SessionCreateResponse_SessionRejected_SelectionRejectedReason_Code)(0), // 4: obb.SessionCreateResponse.SessionRejected.SelectionRejectedReason.Code
+	(*SessionRejectReason)(nil),                                           // 5: obb.SessionRejectReason
+	(*InvalidSessionReason)(nil),                                          // 6: obb.InvalidSessionReason
+	(*SessionCreateRequest)(nil),                                          // 7: obb.SessionCreateRequest
+	(*SessionCreateResponse)(nil),                                         // 8: obb.SessionCreateResponse
+	(*SessionSelection)(nil),                                              // 9: obb.SessionSelection
+	(*SessionMarket)(nil),                                                 // 10: obb.SessionMarket
+	(*SessionMarketOutcome)(nil),                                          // 11: obb.SessionMarketOutcome
+	(*SessionInfoRequest)(nil),                                            // 12: obb.SessionInfoRequest
+	(*SessionInfoResponse)(nil),                                           // 13: obb.SessionInfoResponse
+	(*SessionCreateResponse_SessionCreated)(nil),                          // 14: obb.SessionCreateResponse.SessionCreated
+	(*SessionCreateResponse_SessionRejected)(nil),                         // 15: obb.SessionCreateResponse.SessionRejected
+	(*SessionCreateResponse_SessionRejected_SelectionRejectedReason)(nil), // 16: obb.SessionCreateResponse.SessionRejected.SelectionRejectedReason
+	nil,                                      // 17: obb.SessionCreateResponse.SessionRejected.SelectionsRejectedEntry
+	(*SessionInfoResponse_ValidSession)(nil), // 18: obb.SessionInfoResponse.ValidSession
+	(*SessionInfoResponse_InvalidSession)(nil), // 19: obb.SessionInfoResponse.InvalidSession
 }
 var file_obb_session_proto_depIdxs = []int32{
-	1,  // 0: obb.SessionRejectReason.code:type_name -> obb.SessionRejectReason.Code
-	2,  // 1: obb.InvalidSessionReason.code:type_name -> obb.InvalidSessionReason.Code
-	13, // 2: obb.SessionCreateResponse.created:type_name -> obb.SessionCreateResponse.SessionCreated
-	14, // 3: obb.SessionCreateResponse.rejected:type_name -> obb.SessionCreateResponse.SessionRejected
-	10, // 4: obb.SessionMarket.outcomes:type_name -> obb.SessionMarketOutcome
-	8,  // 5: obb.SessionInfoRequest.selections:type_name -> obb.SessionSelection
-	17, // 6: obb.SessionInfoResponse.valid:type_name -> obb.SessionInfoResponse.ValidSession
-	18, // 7: obb.SessionInfoResponse.invalid:type_name -> obb.SessionInfoResponse.InvalidSession
-	8,  // 8: obb.SessionCreateResponse.SessionCreated.selections:type_name -> obb.SessionSelection
-	9,  // 9: obb.SessionCreateResponse.SessionCreated.available_markets:type_name -> obb.SessionMarket
-	4,  // 10: obb.SessionCreateResponse.SessionRejected.reason:type_name -> obb.SessionRejectReason
-	16, // 11: obb.SessionCreateResponse.SessionRejected.selections_rejected:type_name -> obb.SessionCreateResponse.SessionRejected.SelectionsRejectedEntry
-	3,  // 12: obb.SessionCreateResponse.SessionRejected.SelectionRejectedReason.code:type_name -> obb.SessionCreateResponse.SessionRejected.SelectionRejectedReason.Code
-	15, // 13: obb.SessionCreateResponse.SessionRejected.SelectionsRejectedEntry.value:type_name -> obb.SessionCreateResponse.SessionRejected.SelectionRejectedReason
-	5,  // 14: obb.SessionInfoResponse.InvalidSession.reason:type_name -> obb.InvalidSessionReason
+	2,  // 0: obb.SessionRejectReason.code:type_name -> obb.SessionRejectReason.Code
+	3,  // 1: obb.InvalidSessionReason.code:type_name -> obb.InvalidSessionReason.Code
+	14, // 2: obb.SessionCreateResponse.created:type_name -> obb.SessionCreateResponse.SessionCreated
+	15, // 3: obb.SessionCreateResponse.rejected:type_name -> obb.SessionCreateResponse.SessionRejected
+	11, // 4: obb.SessionMarket.outcomes:type_name -> obb.SessionMarketOutcome
+	9,  // 5: obb.SessionInfoRequest.selections:type_name -> obb.SessionSelection
+	18, // 6: obb.SessionInfoResponse.valid:type_name -> obb.SessionInfoResponse.ValidSession
+	19, // 7: obb.SessionInfoResponse.invalid:type_name -> obb.SessionInfoResponse.InvalidSession
+	9,  // 8: obb.SessionCreateResponse.SessionCreated.selections:type_name -> obb.SessionSelection
+	10, // 9: obb.SessionCreateResponse.SessionCreated.available_markets:type_name -> obb.SessionMarket
+	5,  // 10: obb.SessionCreateResponse.SessionRejected.reason:type_name -> obb.SessionRejectReason
+	17, // 11: obb.SessionCreateResponse.SessionRejected.selections_rejected:type_name -> obb.SessionCreateResponse.SessionRejected.SelectionsRejectedEntry
+	4,  // 12: obb.SessionCreateResponse.SessionRejected.SelectionRejectedReason.code:type_name -> obb.SessionCreateResponse.SessionRejected.SelectionRejectedReason.Code
+	16, // 13: obb.SessionCreateResponse.SessionRejected.SelectionsRejectedEntry.value:type_name -> obb.SessionCreateResponse.SessionRejected.SelectionRejectedReason
+	6,  // 14: obb.SessionInfoResponse.InvalidSession.reason:type_name -> obb.InvalidSessionReason
 	15, // [15:15] is the sub-list for method output_type
 	15, // [15:15] is the sub-list for method input_type
 	15, // [15:15] is the sub-list for extension type_name
@@ -1245,7 +1305,7 @@ func file_obb_session_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_obb_session_proto_rawDesc), len(file_obb_session_proto_rawDesc)),
-			NumEnums:      4,
+			NumEnums:      5,
 			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   0,
