@@ -67,6 +67,22 @@ enum SessionStatus {
   SESSION_STATUS_INVALID = 2;
 }
 
+// Reason values the OBB API sets in google.rpc.ErrorInfo.reason when it returns UNAVAILABLE. The reason travels as the
+// enum value name, e.g. "ERROR_REASON_SIMULATION_RECALCULATING".
+enum ErrorReason {
+  // Not a valid value. Used for blocking 0 as invalid state.
+  ERROR_REASON_UNSPECIFIED = 0;
+
+  // A simulation part that the request needs, or that could hold a pending market, is locked while its simulation
+  // recalculates. The lock usually ends within seconds; after a failed recalculation it lasts until the next successful
+  // one. Retry the same request, using google.rpc.RetryInfo when present.
+  ERROR_REASON_SIMULATION_RECALCULATING = 1;
+
+  // A simulation part that the request needs is not loaded yet, or its load failed or timed out. No RetryInfo is given.
+  // Retry with backoff.
+  ERROR_REASON_SIMULATION_NOT_READY = 2;
+}
+
 message SessionCreateRequest {
   // List of desired selections to include in the new session.
   // Format: "<event_id>/<market_id>/<outcome_id>?<market_specifier>"

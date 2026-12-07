@@ -417,3 +417,11 @@ export interface SessionStatusMap {
 
 export const SessionStatus: SessionStatusMap;
 
+export interface ErrorReasonMap {
+  ERROR_REASON_UNSPECIFIED: 0;
+  ERROR_REASON_SIMULATION_RECALCULATING: 1;
+  ERROR_REASON_SIMULATION_NOT_READY: 2;
+}
+
+export const ErrorReason: ErrorReasonMap;
+
