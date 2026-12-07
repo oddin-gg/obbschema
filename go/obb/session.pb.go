@@ -21,61 +21,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Reason values Fujin sets in google.rpc.ErrorInfo.reason when it returns UNAVAILABLE. The reason travels as the
-// enum value name, e.g. "ERROR_REASON_SIMULATION_RECALCULATING".
-type ErrorReason int32
-
-const (
-	// Not a valid value. Used for blocking 0 as invalid state.
-	ErrorReason_ERROR_REASON_UNSPECIFIED ErrorReason = 0
-	// A simulation part the request needs is locked while its simulation recalculates after an odds change.
-	// The lock ends on its own; retry the same request, using google.rpc.RetryInfo when present.
-	ErrorReason_ERROR_REASON_SIMULATION_RECALCULATING ErrorReason = 1
-	// A simulation part the request needs is not loaded yet, or its load failed or timed out. It may persist.
-	ErrorReason_ERROR_REASON_SIMULATION_NOT_READY ErrorReason = 2
-)
-
-// Enum value maps for ErrorReason.
-var (
-	ErrorReason_name = map[int32]string{
-		0: "ERROR_REASON_UNSPECIFIED",
-		1: "ERROR_REASON_SIMULATION_RECALCULATING",
-		2: "ERROR_REASON_SIMULATION_NOT_READY",
-	}
-	ErrorReason_value = map[string]int32{
-		"ERROR_REASON_UNSPECIFIED":              0,
-		"ERROR_REASON_SIMULATION_RECALCULATING": 1,
-		"ERROR_REASON_SIMULATION_NOT_READY":     2,
-	}
-)
-
-func (x ErrorReason) Enum() *ErrorReason {
-	p := new(ErrorReason)
-	*p = x
-	return p
-}
-
-func (x ErrorReason) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (ErrorReason) Descriptor() protoreflect.EnumDescriptor {
-	return file_obb_session_proto_enumTypes[0].Descriptor()
-}
-
-func (ErrorReason) Type() protoreflect.EnumType {
-	return &file_obb_session_proto_enumTypes[0]
-}
-
-func (x ErrorReason) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use ErrorReason.Descriptor instead.
-func (ErrorReason) EnumDescriptor() ([]byte, []int) {
-	return file_obb_session_proto_rawDescGZIP(), []int{0}
-}
-
 type SessionStatus int32
 
 const (
@@ -113,11 +58,11 @@ func (x SessionStatus) String() string {
 }
 
 func (SessionStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_obb_session_proto_enumTypes[1].Descriptor()
+	return file_obb_session_proto_enumTypes[0].Descriptor()
 }
 
 func (SessionStatus) Type() protoreflect.EnumType {
-	return &file_obb_session_proto_enumTypes[1]
+	return &file_obb_session_proto_enumTypes[0]
 }
 
 func (x SessionStatus) Number() protoreflect.EnumNumber {
@@ -126,6 +71,62 @@ func (x SessionStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SessionStatus.Descriptor instead.
 func (SessionStatus) EnumDescriptor() ([]byte, []int) {
+	return file_obb_session_proto_rawDescGZIP(), []int{0}
+}
+
+// Reason values the OBB API sets in google.rpc.ErrorInfo.reason when it returns UNAVAILABLE. The reason travels as the
+// enum value name, e.g. "ERROR_REASON_SIMULATION_RECALCULATING".
+type ErrorReason int32
+
+const (
+	// Not a valid value. Used for blocking 0 as invalid state.
+	ErrorReason_ERROR_REASON_UNSPECIFIED ErrorReason = 0
+	// A simulation part that the request needs, or that could hold a pending market, is locked while its simulation
+	// recalculates. The lock usually ends within seconds. Retry the same request, using google.rpc.RetryInfo when present.
+	ErrorReason_ERROR_REASON_SIMULATION_RECALCULATING ErrorReason = 1
+	// A simulation part that the request needs is not loaded yet, or its load failed or timed out. No RetryInfo is given.
+	// Retry with backoff.
+	ErrorReason_ERROR_REASON_SIMULATION_NOT_READY ErrorReason = 2
+)
+
+// Enum value maps for ErrorReason.
+var (
+	ErrorReason_name = map[int32]string{
+		0: "ERROR_REASON_UNSPECIFIED",
+		1: "ERROR_REASON_SIMULATION_RECALCULATING",
+		2: "ERROR_REASON_SIMULATION_NOT_READY",
+	}
+	ErrorReason_value = map[string]int32{
+		"ERROR_REASON_UNSPECIFIED":              0,
+		"ERROR_REASON_SIMULATION_RECALCULATING": 1,
+		"ERROR_REASON_SIMULATION_NOT_READY":     2,
+	}
+)
+
+func (x ErrorReason) Enum() *ErrorReason {
+	p := new(ErrorReason)
+	*p = x
+	return p
+}
+
+func (x ErrorReason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ErrorReason) Descriptor() protoreflect.EnumDescriptor {
+	return file_obb_session_proto_enumTypes[1].Descriptor()
+}
+
+func (ErrorReason) Type() protoreflect.EnumType {
+	return &file_obb_session_proto_enumTypes[1]
+}
+
+func (x ErrorReason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ErrorReason.Descriptor instead.
+func (ErrorReason) EnumDescriptor() ([]byte, []int) {
 	return file_obb_session_proto_rawDescGZIP(), []int{1}
 }
 
@@ -1217,15 +1218,15 @@ const file_obb_session_proto_rawDesc = "" +
 	"\fValidSession\x1aC\n" +
 	"\x0eInvalidSession\x121\n" +
 	"\x06reason\x18\x01 \x01(\v2\x19.obb.InvalidSessionReasonR\x06reasonB\b\n" +
-	"\x06status*}\n" +
-	"\vErrorReason\x12\x1c\n" +
-	"\x18ERROR_REASON_UNSPECIFIED\x10\x00\x12)\n" +
-	"%ERROR_REASON_SIMULATION_RECALCULATING\x10\x01\x12%\n" +
-	"!ERROR_REASON_SIMULATION_NOT_READY\x10\x02*e\n" +
+	"\x06status*e\n" +
 	"\rSessionStatus\x12\x1e\n" +
 	"\x1aSESSION_STATUS_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14SESSION_STATUS_VALID\x10\x01\x12\x1a\n" +
-	"\x16SESSION_STATUS_INVALID\x10\x02B5\n" +
+	"\x16SESSION_STATUS_INVALID\x10\x02*}\n" +
+	"\vErrorReason\x12\x1c\n" +
+	"\x18ERROR_REASON_UNSPECIFIED\x10\x00\x12)\n" +
+	"%ERROR_REASON_SIMULATION_RECALCULATING\x10\x01\x12%\n" +
+	"!ERROR_REASON_SIMULATION_NOT_READY\x10\x02B5\n" +
 	"\rcom.oddin.obbZ$github.com/oddin-gg/obbschema/go/obbb\x06proto3"
 
 var (
@@ -1243,8 +1244,8 @@ func file_obb_session_proto_rawDescGZIP() []byte {
 var file_obb_session_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
 var file_obb_session_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_obb_session_proto_goTypes = []any{
-	(ErrorReason)(0),               // 0: obb.ErrorReason
-	(SessionStatus)(0),             // 1: obb.SessionStatus
+	(SessionStatus)(0),             // 0: obb.SessionStatus
+	(ErrorReason)(0),               // 1: obb.ErrorReason
 	(SessionRejectReason_Code)(0),  // 2: obb.SessionRejectReason.Code
 	(InvalidSessionReason_Code)(0), // 3: obb.InvalidSessionReason.Code
 	(SessionCreateResponse_SessionRejected_SelectionRejectedReason_Code)(0), // 4: obb.SessionCreateResponse.SessionRejected.SelectionRejectedReason.Code

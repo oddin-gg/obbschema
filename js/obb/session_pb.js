@@ -2990,19 +2990,19 @@ proto.obb.SessionInfoResponse.prototype.hasInvalid = function() {
 /**
  * @enum {number}
  */
-proto.obb.ErrorReason = {
-  ERROR_REASON_UNSPECIFIED: 0,
-  ERROR_REASON_SIMULATION_RECALCULATING: 1,
-  ERROR_REASON_SIMULATION_NOT_READY: 2
+proto.obb.SessionStatus = {
+  SESSION_STATUS_UNSPECIFIED: 0,
+  SESSION_STATUS_VALID: 1,
+  SESSION_STATUS_INVALID: 2
 };
 
 /**
  * @enum {number}
  */
-proto.obb.SessionStatus = {
-  SESSION_STATUS_UNSPECIFIED: 0,
-  SESSION_STATUS_VALID: 1,
-  SESSION_STATUS_INVALID: 2
+proto.obb.ErrorReason = {
+  ERROR_REASON_UNSPECIFIED: 0,
+  ERROR_REASON_SIMULATION_RECALCULATING: 1,
+  ERROR_REASON_SIMULATION_NOT_READY: 2
 };
 
 goog.object.extend(exports, proto.obb);

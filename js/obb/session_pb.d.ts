@@ -409,14 +409,6 @@ export namespace SessionInfoResponse {
   }
 }
 
-export interface ErrorReasonMap {
-  ERROR_REASON_UNSPECIFIED: 0;
-  ERROR_REASON_SIMULATION_RECALCULATING: 1;
-  ERROR_REASON_SIMULATION_NOT_READY: 2;
-}
-
-export const ErrorReason: ErrorReasonMap;
-
 export interface SessionStatusMap {
   SESSION_STATUS_UNSPECIFIED: 0;
   SESSION_STATUS_VALID: 1;
@@ -424,4 +416,12 @@ export interface SessionStatusMap {
 }
 
 export const SessionStatus: SessionStatusMap;
+
+export interface ErrorReasonMap {
+  ERROR_REASON_UNSPECIFIED: 0;
+  ERROR_REASON_SIMULATION_RECALCULATING: 1;
+  ERROR_REASON_SIMULATION_NOT_READY: 2;
+}
+
+export const ErrorReason: ErrorReasonMap;
 
