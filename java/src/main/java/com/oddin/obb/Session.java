@@ -178,7 +178,8 @@ public final class Session {
     /**
      * <pre>
      * A simulation part that the request needs, or that could hold a pending market, is locked while its simulation
-     * recalculates. The lock usually ends within seconds. Retry the same request, using google.rpc.RetryInfo when present.
+     * recalculates. The lock usually ends within seconds; after a failed recalculation it lasts until the next successful
+     * one. Retry the same request, using google.rpc.RetryInfo when present.
      * </pre>
      *
      * <code>ERROR_REASON_SIMULATION_RECALCULATING = 1;</code>
@@ -207,7 +208,8 @@ public final class Session {
     /**
      * <pre>
      * A simulation part that the request needs, or that could hold a pending market, is locked while its simulation
-     * recalculates. The lock usually ends within seconds. Retry the same request, using google.rpc.RetryInfo when present.
+     * recalculates. The lock usually ends within seconds; after a failed recalculation it lasts until the next successful
+     * one. Retry the same request, using google.rpc.RetryInfo when present.
      * </pre>
      *
      * <code>ERROR_REASON_SIMULATION_RECALCULATING = 1;</code>

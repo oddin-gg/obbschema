@@ -82,7 +82,8 @@ const (
 	// Not a valid value. Used for blocking 0 as invalid state.
 	ErrorReason_ERROR_REASON_UNSPECIFIED ErrorReason = 0
 	// A simulation part that the request needs, or that could hold a pending market, is locked while its simulation
-	// recalculates. The lock usually ends within seconds. Retry the same request, using google.rpc.RetryInfo when present.
+	// recalculates. The lock usually ends within seconds; after a failed recalculation it lasts until the next successful
+	// one. Retry the same request, using google.rpc.RetryInfo when present.
 	ErrorReason_ERROR_REASON_SIMULATION_RECALCULATING ErrorReason = 1
 	// A simulation part that the request needs is not loaded yet, or its load failed or timed out. No RetryInfo is given.
 	// Retry with backoff.

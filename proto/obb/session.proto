@@ -74,7 +74,8 @@ enum ErrorReason {
   ERROR_REASON_UNSPECIFIED = 0;
 
   // A simulation part that the request needs, or that could hold a pending market, is locked while its simulation
-  // recalculates. The lock usually ends within seconds. Retry the same request, using google.rpc.RetryInfo when present.
+  // recalculates. The lock usually ends within seconds; after a failed recalculation it lasts until the next successful
+  // one. Retry the same request, using google.rpc.RetryInfo when present.
   ERROR_REASON_SIMULATION_RECALCULATING = 1;
 
   // A simulation part that the request needs is not loaded yet, or its load failed or timed out. No RetryInfo is given.
