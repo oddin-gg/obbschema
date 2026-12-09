@@ -85,11 +85,11 @@ enum ErrorReason {
   // The current markets of an event that the request needs cannot be read now: loading them failed, and another load
   // may be attempted only after a retry interval. google.rpc.RetryInfo gives the time until that interval ends. Retry
   // the same request after that delay.
-  ERROR_REASON_EVENT_FEED_UNAVAILABLE = 3;
+  ERROR_REASON_EVENT_MARKETS_UNAVAILABLE = 3;
 
   // An event that the request needs has too many requests waiting, and this one was refused. google.rpc.RetryInfo gives
   // a short delay. Retry the same request after that delay, with backoff.
-  ERROR_REASON_EVENT_FEED_BUSY = 4;
+  ERROR_REASON_EVENT_BUSY = 4;
 }
 
 message SessionCreateRequest {

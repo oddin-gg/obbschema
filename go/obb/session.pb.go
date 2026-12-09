@@ -91,10 +91,10 @@ const (
 	// The current markets of an event that the request needs cannot be read now: loading them failed, and another load
 	// may be attempted only after a retry interval. google.rpc.RetryInfo gives the time until that interval ends. Retry
 	// the same request after that delay.
-	ErrorReason_ERROR_REASON_EVENT_FEED_UNAVAILABLE ErrorReason = 3
+	ErrorReason_ERROR_REASON_EVENT_MARKETS_UNAVAILABLE ErrorReason = 3
 	// An event that the request needs has too many requests waiting, and this one was refused. google.rpc.RetryInfo gives
 	// a short delay. Retry the same request after that delay, with backoff.
-	ErrorReason_ERROR_REASON_EVENT_FEED_BUSY ErrorReason = 4
+	ErrorReason_ERROR_REASON_EVENT_BUSY ErrorReason = 4
 )
 
 // Enum value maps for ErrorReason.
@@ -103,15 +103,15 @@ var (
 		0: "ERROR_REASON_UNSPECIFIED",
 		1: "ERROR_REASON_SIMULATION_RECALCULATING",
 		2: "ERROR_REASON_SIMULATION_NOT_READY",
-		3: "ERROR_REASON_EVENT_FEED_UNAVAILABLE",
-		4: "ERROR_REASON_EVENT_FEED_BUSY",
+		3: "ERROR_REASON_EVENT_MARKETS_UNAVAILABLE",
+		4: "ERROR_REASON_EVENT_BUSY",
 	}
 	ErrorReason_value = map[string]int32{
-		"ERROR_REASON_UNSPECIFIED":              0,
-		"ERROR_REASON_SIMULATION_RECALCULATING": 1,
-		"ERROR_REASON_SIMULATION_NOT_READY":     2,
-		"ERROR_REASON_EVENT_FEED_UNAVAILABLE":   3,
-		"ERROR_REASON_EVENT_FEED_BUSY":          4,
+		"ERROR_REASON_UNSPECIFIED":               0,
+		"ERROR_REASON_SIMULATION_RECALCULATING":  1,
+		"ERROR_REASON_SIMULATION_NOT_READY":      2,
+		"ERROR_REASON_EVENT_MARKETS_UNAVAILABLE": 3,
+		"ERROR_REASON_EVENT_BUSY":                4,
 	}
 )
 
@@ -1234,13 +1234,13 @@ const file_obb_session_proto_rawDesc = "" +
 	"\rSessionStatus\x12\x1e\n" +
 	"\x1aSESSION_STATUS_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14SESSION_STATUS_VALID\x10\x01\x12\x1a\n" +
-	"\x16SESSION_STATUS_INVALID\x10\x02*\xc8\x01\n" +
+	"\x16SESSION_STATUS_INVALID\x10\x02*\xc6\x01\n" +
 	"\vErrorReason\x12\x1c\n" +
 	"\x18ERROR_REASON_UNSPECIFIED\x10\x00\x12)\n" +
 	"%ERROR_REASON_SIMULATION_RECALCULATING\x10\x01\x12%\n" +
-	"!ERROR_REASON_SIMULATION_NOT_READY\x10\x02\x12'\n" +
-	"#ERROR_REASON_EVENT_FEED_UNAVAILABLE\x10\x03\x12 \n" +
-	"\x1cERROR_REASON_EVENT_FEED_BUSY\x10\x04B5\n" +
+	"!ERROR_REASON_SIMULATION_NOT_READY\x10\x02\x12*\n" +
+	"&ERROR_REASON_EVENT_MARKETS_UNAVAILABLE\x10\x03\x12\x1b\n" +
+	"\x17ERROR_REASON_EVENT_BUSY\x10\x04B5\n" +
 	"\rcom.oddin.obbZ$github.com/oddin-gg/obbschema/go/obbb\x06proto3"
 
 var (

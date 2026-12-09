@@ -201,18 +201,18 @@ public final class Session {
      * the same request after that delay.
      * </pre>
      *
-     * <code>ERROR_REASON_EVENT_FEED_UNAVAILABLE = 3;</code>
+     * <code>ERROR_REASON_EVENT_MARKETS_UNAVAILABLE = 3;</code>
      */
-    ERROR_REASON_EVENT_FEED_UNAVAILABLE(3),
+    ERROR_REASON_EVENT_MARKETS_UNAVAILABLE(3),
     /**
      * <pre>
      * An event that the request needs has too many requests waiting, and this one was refused. google.rpc.RetryInfo gives
      * a short delay. Retry the same request after that delay, with backoff.
      * </pre>
      *
-     * <code>ERROR_REASON_EVENT_FEED_BUSY = 4;</code>
+     * <code>ERROR_REASON_EVENT_BUSY = 4;</code>
      */
-    ERROR_REASON_EVENT_FEED_BUSY(4),
+    ERROR_REASON_EVENT_BUSY(4),
     UNRECOGNIZED(-1),
     ;
 
@@ -250,18 +250,18 @@ public final class Session {
      * the same request after that delay.
      * </pre>
      *
-     * <code>ERROR_REASON_EVENT_FEED_UNAVAILABLE = 3;</code>
+     * <code>ERROR_REASON_EVENT_MARKETS_UNAVAILABLE = 3;</code>
      */
-    public static final int ERROR_REASON_EVENT_FEED_UNAVAILABLE_VALUE = 3;
+    public static final int ERROR_REASON_EVENT_MARKETS_UNAVAILABLE_VALUE = 3;
     /**
      * <pre>
      * An event that the request needs has too many requests waiting, and this one was refused. google.rpc.RetryInfo gives
      * a short delay. Retry the same request after that delay, with backoff.
      * </pre>
      *
-     * <code>ERROR_REASON_EVENT_FEED_BUSY = 4;</code>
+     * <code>ERROR_REASON_EVENT_BUSY = 4;</code>
      */
-    public static final int ERROR_REASON_EVENT_FEED_BUSY_VALUE = 4;
+    public static final int ERROR_REASON_EVENT_BUSY_VALUE = 4;
 
 
     public final int getNumber() {
@@ -291,8 +291,8 @@ public final class Session {
         case 0: return ERROR_REASON_UNSPECIFIED;
         case 1: return ERROR_REASON_SIMULATION_RECALCULATING;
         case 2: return ERROR_REASON_SIMULATION_NOT_READY;
-        case 3: return ERROR_REASON_EVENT_FEED_UNAVAILABLE;
-        case 4: return ERROR_REASON_EVENT_FEED_BUSY;
+        case 3: return ERROR_REASON_EVENT_MARKETS_UNAVAILABLE;
+        case 4: return ERROR_REASON_EVENT_BUSY;
         default: return null;
       }
     }
@@ -13637,14 +13637,14 @@ com.oddin.obb.Session.SessionCreateResponse.SessionRejected.SelectionRejectedRea
       "b.InvalidSessionReasonR\006reasonB\010\n\006status" +
       "*e\n\rSessionStatus\022\036\n\032SESSION_STATUS_UNSP" +
       "ECIFIED\020\000\022\030\n\024SESSION_STATUS_VALID\020\001\022\032\n\026S" +
-      "ESSION_STATUS_INVALID\020\002*\310\001\n\013ErrorReason\022" +
+      "ESSION_STATUS_INVALID\020\002*\306\001\n\013ErrorReason\022" +
       "\034\n\030ERROR_REASON_UNSPECIFIED\020\000\022)\n%ERROR_R" +
       "EASON_SIMULATION_RECALCULATING\020\001\022%\n!ERRO" +
-      "R_REASON_SIMULATION_NOT_READY\020\002\022\'\n#ERROR" +
-      "_REASON_EVENT_FEED_UNAVAILABLE\020\003\022 \n\034ERRO" +
-      "R_REASON_EVENT_FEED_BUSY\020\004B5\n\rcom.oddin." +
-      "obbZ$github.com/oddin-gg/obbschema/go/ob" +
-      "bb\006proto3"
+      "R_REASON_SIMULATION_NOT_READY\020\002\022*\n&ERROR" +
+      "_REASON_EVENT_MARKETS_UNAVAILABLE\020\003\022\033\n\027E" +
+      "RROR_REASON_EVENT_BUSY\020\004B5\n\rcom.oddin.ob" +
+      "bZ$github.com/oddin-gg/obbschema/go/obbb" +
+      "\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
